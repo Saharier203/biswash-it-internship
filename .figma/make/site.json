@@ -1,0 +1,10 @@
+{
+  "description": "৬ষ্ঠ–দ্বাদশ শ্রেণির শিক্ষার্থীরা MCQ ও লিখিত পরীক্ষা দিয়ে তাৎক্ষণিক ফল, AI মূল্যায়ন এবং ব্যক্তিগত উন্নতির পরামর্শ পায়।",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

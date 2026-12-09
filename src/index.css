@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --color-ink: #171c37;
+  --color-muted: #515b73;
+  --color-brand: #4738bd;
+  --color-lav: #efedff;
+  --color-line: #e5e6ef;
+  --color-canvas: #f7f8fc;
+}
+
+@layer base {
+  body { color: var(--color-ink); background: white; font-size: 16px; }
+  button:not(:disabled), summary { cursor: pointer; }
+  dialog::backdrop { background: #171c3780; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
