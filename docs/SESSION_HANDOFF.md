@@ -47,6 +47,48 @@
 - ✅ Offline detection and banner
 - ✅ Toast notifications for user feedback
 
+## Recent Frontend Change — Dark Public Theme + Wrong-Directory Fix
+- **Symptom**: Dark redesign was edited but never appeared on localhost.
+- **Root cause**: Edits were applied to a stale duplicate project at `E:\src\`, `E:\package.json`, `E:\vite.config.ts` (no `node_modules`). The real app runs from `E:\প্রস্তুতি শিক্ষা প্ল্যাটফর্ম\` (has `node_modules`, `.git`, `dist`), served by the Vite dev server on port `8443`.
+- **Fix applied** (real files only):
+  - `src/index.css` — added a scoped `.prostuti-public` dark theme: deep `#050706` background, 48px grid, `oklch(0.83 0.24 150)` neon-green accent, dark/glass surfaces, and chart recoloring. Scoped so dashboards and auth stay light.
+  - `src/Public.tsx` — dark `Public` shell (sticky glass header, dark footer), dark `DashboardArt`, redesigned dark `Home` (radial glow hero + green gradient headline), and dark pricing highlight card.
+- **Verified**: `npm run build` passes; dev servers on `8443` and `5174` serve the dark theme; student/admin dashboards and auth are unaffected.
+- **Important**: Do NOT edit `E:\src`, `E:\package.json`, `E:\vite.config.ts` — that is a stale duplicate. Only edit files under `E:\প্রস্তুতি শিক্ষা প্ল্যাটফর্ম\`.
+
+## Recent Frontend Change — Motion Design (Public Site)
+- Added a scoped motion system in `src/index.css` (all within `.prostuti-public`, reduced-motion aware):
+  - Hero entrance (`hero-in` / `@keyframes heroRise`) with staggered delays: eyebrow → headline → description → CTAs → illustration.
+  - New animated `MolecularIllustration` in the hero right column: floating glowing core, counter-rotating orbital rings, pulsing nodes, drifting particles, breathing glow. `DashboardArt` remains in the "তোমার অগ্রগতি" section.
+  - Scroll reveal via `[data-reveal]` + `.is-in` driven by an `IntersectionObserver` in `Public` (once only, 28px rise, ~0.72s, ~100ms stagger on card grids).
+  - Hover/micro-interactions: lime buttons brighten + lift + green shadow + active scale; secondary buttons; preview cards lift (features, subjects, testimonials, `DashboardArt`); pricing cards lift with glow on the Premium plan; sticky nav gains opacity on scroll (`nav-glass.is-scrolled`); workflow connecting line draws on reveal.
+- `src/Public.tsx`: added `MolecularIllustration`, hero entrance classes, reveal attributes on sections/cards, nav scroll state, and the observer hook (`useEffect`/`useRef`).
+- **Motion stays CSS + IntersectionObserver; no animation library was added.** `prefers-reduced-motion` disables continuous motion and shows revealed content immediately.
+- **Verified**: `npm run build` passes; dev server on `8443` serves `heroRise`, `[data-reveal]`, orbital and scoped hover rules.
+
+## Recent Frontend Change — Lucide Icon System + Logo Cleanup
+- Added `lucide-react` (~1.89) and replaced the hand-drawn inline SVG `paths` map in `src/ui.tsx` with a professional icon set.
+- The existing `Icon`/`name` API is unchanged: an `icons` map translates the internal names (`arrow`, `check`, `spark`, `book`, …) to Lucide components, so every call site in `Public`, `Student`, `Admin`, `Exams`, and `App` works without changes.
+- Removed the fake "book" logo mark from `Logo` — it is now a clean text wordmark (`প্রস্তুতি.`) that adapts to light/dark/admin contexts.
+- Removed the stray decorative spark icon in the corner of the `DashboardArt` preview.
+- **Verified**: `npm run build` passes (Lucide tree-shaken, ~3KB gzip added); dev server on `8443` serves the Lucide-based `ui.tsx`; no `const paths` remains.
+- If a new icon name is ever used, add it to the `icons` map in `src/ui.tsx` (unknown names fall back to `FileText`).
+
+### Hero Title Glow (MindSync-style)
+- `src/index.css` adds `.prostuti-public .title-glow` — a static `text-shadow` using the exact source green `oklch(0.83 0.24 150)` at `/ 0.55` and `/ 0.45`.
+- Applied to the homepage hero `<h1>` in `src/Public.tsx` (`hero-in title-glow`), plus one restrained static hero-area radial in the same color (`/ 0.16`). Heading base stays white; the pre-existing lime accent span is untouched.
+- No animation on the glow, so it is inherently `prefers-reduced-motion` safe. Layout, font sizes, spacing and responsive behavior unchanged.
+- **Button backgrounds**: Public primary buttons (`.prostuti-public .bg-brand`) use the single accent `oklch(0.83 0.24 150)` at rest, on hover, and on click. Feedback is achieved with a neutral white overlay (`rgba(255,255,255,0.14)`) on hover and a neutral black overlay (`rgba(0,0,0,0.18)`) on click — no alternate lightness greens. Secondary/outline buttons and the dashboard purple theme are intentionally unchanged.
+
+## Recent Frontend Change — Project-Wide Single-Green Standardization
+- **Goal**: Every brand green in the frontend now resolves to one exact color: `oklch(0.83 0.24 150)`. No other green hue or lightness variant is used for accents.
+- **`src/index.css`**: `.prostuti-public` `--color-brand` / `--color-lav` and all `#A3E635`, `rgba(163,230,53,α)` values (`.bg-lav`, `.text-brand`, chart recolor rules, `.particle`, border/preview/price hover shadows, button hover/active) converted to `oklch(0.83 0.24 150)` with variation only via opacity or neutral white/black overlays.
+- **`src/Public.tsx`**: All `#A3E635`, `#B7F34A`, `#4ade80`, `#EAFBC8`, `#9bd5be`, and `rgba(163,230,53,α)` occurrences (hero eyebrow/CTAs, `DashboardArt`, `MolecularIllustration` nodes/rings/core, section glows, pricing highlight, CTA band, register nav button) converted to the same green. Tailwind arbitrary classes use underscores (`bg-[oklch(0.83_0.24_150_/_0.16)]`); inline SVG/`style` values use real spaces.
+- **`src/ui.tsx`**: The success `tones[1]` mint pair (`#ddf6ec`/`#12624b`) now uses `bg-lav text-brand`, so it is the single accent in the public theme and the existing purple accent in light dashboards. Also fixed a TypeScript conflict by aliasing the Lucide `Search` import to `SearchIcon` (the local `Search` input component had been shadowing it in the `icons` map).
+- **`src/Exams.tsx`**: Answered-question palette chip (`#ddf6ec`/`#12624b`) now uses `oklch(0.83 0.24 150)` with dark text.
+- **Preserved**: Dark charcoal neutrals (`#050706`, `#0A0E0B`, `#0E1210`, `#121814`, `#161E18`, `#0B0D0C`, `#A5AEA6`, `#737E75`, `#F5F7F4`), purple dashboard theme, and non-green semantic reds/ambers/blues.
+- **Verified**: `tsc --noEmit` passes; `npm run build` passes (CSS 42.64 kB, JS 392.20 kB); built CSS contains `oklch(83% .24 150)` and none of the old green literals.
+
 ## Files Created (During Audit)
 ```
 AGENTS.md                    ← Root-level (mandatory)

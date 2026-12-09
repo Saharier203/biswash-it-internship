@@ -184,3 +184,15 @@
 6. **MongoDB over SQL** for flexible schema (questions, answers, AI results vary greatly)
 7. **Private object storage** for answer images (not public CDN)
 8. **Complaint workflow** for AI grading review (human override always possible)
+
+---
+
+## Frontend Change Log
+
+- **Dark public theme (scoped)**: `src/index.css` adds a `.prostuti-public` token set + utilities; `src/Public.tsx` (public shell, Home, DashboardArt, pricing) is styled dark (`#050706` bg, `#A3E635` accent, 48px grid, lime glows). Student/admin dashboards and the auth screen remain light. `npm run build` passes.
+- **Repo hygiene**: Canonical project root is `E:\প্রস্তুতি শিক্ষা প্ল্যাটফর্ম\`. A stale duplicate (`E:\src`, `E:\package.json`, `E:\vite.config.ts`) exists at the drive root and must not be edited.
+- **Motion design (public site)**: `src/index.css` adds a reduced-motion-aware motion system (`hero-in` entrance, `.float-y`, `.orbit-spin*`, `.node-pulse`, `.particle`, `.glow-breathe`, `[data-reveal]`, button/preview/pricing/nav hover states, workflow `.step-line`). `src/Public.tsx` adds an animated `MolecularIllustration` hero visual, staggered hero entrance, `[data-reveal]` scroll reveals via `IntersectionObserver`, and nav scroll state. CSS + IntersectionObserver only; no animation library. `npm run build` passes.
+- **Icon system**: Replaced hand-drawn inline SVG icons with `lucide-react` (ADR-011). `src/ui.tsx` keeps the `Icon`/`name` API via an `icons` map, so all screens pick up the professional set automatically. The fake book logo mark was removed in favour of a text wordmark, and a stray corner icon was removed from `DashboardArt`. `npm run build` passes.
+- **Hero title glow**: Added `.prostuti-public .title-glow` in `src/index.css` — a static green `text-shadow` using the exact source color `oklch(0.83 0.24 150)` at `/ 0.55` and `/ 0.45`. Applied to the homepage hero `<h1>` in `src/Public.tsx`, plus one restrained static hero-area radial using the same color. Layout/typography unchanged; `npm run build` passes.
+- **Brand button color**: Public primary buttons (`.prostuti-public .bg-brand`: CTAs, register, form submits) use the single accent `oklch(0.83 0.24 150)` at rest, hover, and active. Hover/active feedback uses neutral white/black overlay layers (`box-shadow: inset …`) rather than alternate lightness greens. Secondary/outline and dashboard purple buttons are unchanged. `npm run build` passes.
+- **Project-wide single-green standardization**: All accent greens across `src/index.css`, `src/Public.tsx`, `src/ui.tsx` (`tones[1]`), and `src/Exams.tsx` now resolve to exactly `oklch(0.83 0.24 150)`; `#A3E635`, `#B7F34A`, `#4ade80`, `#EAFBC8`, `#9bd5be`, `#ddf6ec`/`#12624b`, and `rgba(163,230,53,α)` were removed. Variation is opacity/neutral-overlay only. Also aliased Lucide `Search` to `SearchIcon` in `ui.tsx` to fix a TS name shadowing error. `tsc --noEmit` and `npm run build` pass.

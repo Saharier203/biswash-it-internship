@@ -36,3 +36,115 @@
     }
   }
 }
+
+/* ===== PROSTUTI dark public theme (scoped) =====
+   Applied only inside the public marketing layout (.prostuti-public),
+   so the student/admin dashboards keep their existing light theme. */
+.prostuti-public {
+  --color-ink: #F5F7F4;
+  --color-muted: #A5AEA6;
+  --color-brand: oklch(0.83 0.24 150);
+  --color-lav: oklch(0.83 0.24 150 / 0.12);
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-canvas: #0E1210;
+  color: var(--color-ink);
+  background-color: #050706;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+
+.prostuti-public .bg-white { background-color: #121814 !important; }
+.prostuti-public .bg-canvas { background-color: #0E1210 !important; }
+.prostuti-public .bg-lav { background-color: oklch(0.83 0.24 150 / 0.12) !important; }
+.prostuti-public .bg-brand { background-color: oklch(0.83 0.24 150) !important; color: #0B0D0C !important; }
+.prostuti-public .text-ink { color: #F5F7F4 !important; }
+.prostuti-public .text-muted { color: #A5AEA6 !important; }
+.prostuti-public .text-brand { color: oklch(0.83 0.24 150) !important; }
+.prostuti-public .border-line { border-color: rgba(255, 255, 255, 0.09) !important; }
+.prostuti-public .border-subtle { border-color: rgba(255, 255, 255, 0.06) !important; }
+.prostuti-public .divide-line > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.09) !important; }
+.prostuti-public input,
+.prostuti-public select,
+.prostuti-public textarea { border-color: rgba(255, 255, 255, 0.14) !important; }
+
+/* Recolor the shared progress chart to the lime accent on the public site */
+.prostuti-public svg [stroke="#e7e5f3"] { stroke: rgba(255, 255, 255, 0.12) !important; }
+.prostuti-public svg polygon[fill="#eeebff"] { fill: oklch(0.83 0.24 150 / 0.10) !important; }
+.prostuti-public svg [stroke="#6653da"] { stroke: oklch(0.83 0.24 150) !important; }
+.prostuti-public svg circle[fill="#6653da"] { fill: oklch(0.83 0.24 150) !important; }
+.prostuti-public svg circle[stroke="white"] { stroke: #121814 !important; }
+.prostuti-public .bg-\[\#6959de\] { background-color: oklch(0.83 0.24 150) !important; }
+
+/* ===== Motion system (public site) ===== */
+@keyframes heroRise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero-in { animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+.prostuti-public [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.prostuti-public [data-reveal].is-in { opacity: 1; transform: none; }
+
+@keyframes floatY { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+.float-y { animation: floatY 7s ease-in-out infinite; }
+
+@keyframes spinR { to { transform: rotate(360deg); } }
+.orbit-spin { transform-origin: center; animation: spinR 34s linear infinite; }
+.orbit-spin-rev { transform-origin: center; animation: spinR 44s linear infinite reverse; }
+.orbit-spin-slow { transform-origin: center; animation: spinR 28s linear infinite; }
+
+@keyframes nodePulse { 0%, 100% { transform: scale(0.9); opacity: 0.65; } 50% { transform: scale(1.1); opacity: 1; } }
+.node-pulse { transform-box: fill-box; transform-origin: center; animation: nodePulse 3.4s ease-in-out infinite; }
+
+@keyframes driftA { 0%, 100% { transform: translate(0, 0); opacity: 0.25; } 50% { transform: translate(6px, -12px); opacity: 0.75; } }
+@keyframes driftB { 0%, 100% { transform: translate(0, 0); opacity: 0.3; } 50% { transform: translate(-8px, 10px); opacity: 0.7; } }
+@keyframes driftC { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 50% { transform: translate(10px, 8px); opacity: 0.6; } }
+.particle { position: absolute; border-radius: 9999px; background: oklch(0.83 0.24 150); pointer-events: none; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.p-a { animation-name: driftA; }
+.p-b { animation-name: driftB; }
+.p-c { animation-name: driftC; }
+
+@keyframes breathe { 0%, 100% { opacity: 0.5; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.06); } }
+.glow-breathe { animation: breathe 10s ease-in-out infinite; }
+
+/* Buttons */
+.prostuti-public a.bg-brand, .prostuti-public button.bg-brand { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s, box-shadow 0.22s; }
+.prostuti-public a.bg-brand:hover, .prostuti-public button.bg-brand:hover { background-color: oklch(0.83 0.24 150) !important; box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.14), 0 10px 26px -10px oklch(0.83 0.24 150 / 0.6); transform: translateY(-2px); }
+.prostuti-public a.bg-brand:active, .prostuti-public button.bg-brand:active { background-color: oklch(0.83 0.24 150) !important; box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.18); transform: translateY(0) scale(0.98); }
+.prostuti-public a.border-line, .prostuti-public button.border-line { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s, background-color 0.22s; }
+.prostuti-public a.border-line:hover, .prostuti-public button.border-line:hover { border-color: oklch(0.83 0.24 150 / 0.6) !important; background-color: rgba(255, 255, 255, 0.05) !important; transform: translateY(-2px); }
+.prostuti-public a.border-line:active, .prostuti-public button.border-line:active { transform: translateY(0) scale(0.99); }
+
+/* Previews & pricing cards */
+.preview-hover { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s; }
+.prostuti-public .preview-hover:hover { transform: translateY(-5px); border-color: oklch(0.83 0.24 150 / 0.45) !important; box-shadow: 0 22px 50px -22px oklch(0.83 0.24 150 / 0.4); }
+.price-card { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s; }
+.prostuti-public .price-card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.22) !important; }
+.prostuti-public .price-card.premium:hover { border-color: oklch(0.83 0.24 150 / 0.65) !important; box-shadow: 0 26px 60px -24px oklch(0.83 0.24 150 / 0.5); }
+
+/* Sticky nav */
+.nav-glass { background-color: rgba(11, 13, 12, 0.8); transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+.nav-glass.is-scrolled { background-color: rgba(11, 13, 12, 0.93); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.85); }
+
+/* Workflow connecting line */
+.step-line { transform-origin: left center; transform: scaleX(0); }
+.prostuti-public [data-reveal].is-in .step-line { transform: scaleX(1); transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in { animation: none; opacity: 1; }
+  .prostuti-public [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .step-line { transform: none; }
+}
+
+/* Hero heading glow — MindSync-style, exact source green.
+   Static (no animation), so it is inherently prefers-reduced-motion safe. */
+.prostuti-public .title-glow {
+  text-shadow:
+    0 0 1px oklch(0.83 0.24 150 / 0.55),
+    0 0 16px oklch(0.83 0.24 150 / 0.45);
+}

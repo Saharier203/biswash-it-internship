@@ -92,6 +92,24 @@
 - **Trade-offs**: Limited deep routing; manual scroll management; but zero risk of breaking existing page mappings
 - **Status**: CONFIRMED - Preserve; document routes in FRONTEND_AUDIT.md
 
+### ADR-011: Lucide as the Icon System
+- **Date**: Frontend refinement
+- **Context**: `src/ui.tsx` previously shipped hand-drawn inline SVG paths for ~35 UI icons (including a generic "book" mark used as the logo), which looked inconsistent and amateurish.
+- **Decision**: Adopt `lucide-react` for all UI icons. A single `icons` map inside `ui.tsx` translates the existing string names (`arrow`, `check`, `spark`, …) to Lucide components, so no call sites change. The logo's fake book mark was removed in favour of a clean text wordmark.
+- **Reason**: Lucide is the de-facto professional React icon set (shadcn/ui, Vercel); consistent 24px grid, 1.75 stroke, tree-shakeable, `currentColor` theming, React 19 compatible.
+- **Alternatives considered**: Heroicons, Phosphor, react-icons (bundles many packs), continuing hand-drawn paths.
+- **Trade-offs**: Adds one dependency; ~3KB gzip for the used icons. Keep the `Icon`/`name` API as the abstraction so the set can be swapped later.
+- **Status**: DONE - `src/ui.tsx` maps names to Lucide; decorative corner icon removed from `DashboardArt`.
+
+### ADR-012: Single Accent Green (`oklch(0.83 0.24 150)`)
+- **Date**: Frontend refinement
+- **Context**: The public dark theme had accumulated several green variants (`#A3E635`, `#B7F34A`, `#4ade80`, `#EAFBC8`, `#9bd5be`, mint `#ddf6ec`/`#12624b`, multiple `rgba(163,230,53,α)` tints) plus button hover/active lightness variants (`oklch(0.88 …)`, `oklch(0.76 …)`), producing an inconsistent accent.
+- **Decision**: Standardize every accent green to exactly `oklch(0.83 0.24 150)`. Variations are allowed only through opacity (`/ α`) or neutral white/black overlay layers. The light dashboards keep their purple accent; only green accents were unified.
+- **Reason**: One exact token guarantees visual consistency, simplifies theming, and avoids subtle hue drift between Tailwind arbitrary values, SVG attributes, and CSS.
+- **Alternatives considered**: Keeping per-surface greens; using `color-mix` lightness ramps; switching to named green utilities.
+- **Trade-offs**: `tones[1]` and `tones[0]` now share the same treatment in the public theme (slightly less chip variety); acceptable for consistency.
+- **Status**: DONE - Applied across `src/index.css`, `src/Public.tsx`, `src/ui.tsx`, `src/Exams.tsx`.
+
 ## Summary of Decisions
 
 | ADR ID | Decision Key | Status |
@@ -106,3 +124,5 @@
 | ADR-008 | JWT + RBAC auth | Planned |
 | ADR-009 | AI grading complaint workflow | Planned |
 | ADR-010| Preserve Figma Make hash routes | Confirmed |
+| ADR-011 | Lucide icon system | Done |
+| ADR-012 | Single accent green `oklch(0.83 0.24 150)` | Done |
