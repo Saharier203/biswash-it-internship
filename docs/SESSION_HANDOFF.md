@@ -1,0 +1,389 @@
+# SESSION_HANDOFF.md - Prostuti Platform
+
+## Current Project Status
+- **Audit phase completed**: Full technical audit of existing Figma Make-generated project
+- **Frontend**: Complete with all 30+ routes, mock data, and UI components
+- **Backend**: Not implemented; requires full Node.js + Express + MongoDB setup
+- **AI Integration**: Mock evaluation only; Anthropic Claude API not connected
+- **Authentication**: Mock login/registration; no real auth system
+- **Database**: Not set up; MongoDB models designed but not implemented
+- **Payment Gateway**: Not integrated; BKASH/NAGAD or other not implemented
+
+## Last Completed Chunk
+- **Audit Phase**: Full project inspection, documentation creation (11 documentation files)
+- **Documentation Files Created**: 
+  - AGENTS.md (root)
+  - PROJECT_OVERVIEW.md
+  - CURRENT_ARCHITECTURE.md
+  - FRONTEND_AUDIT.md
+  - DATABASE_DESIGN.md
+  - API_CONTRACTS.md
+  - IMPLEMENTATION_ROADMAP.md
+  - ENVIRONMENT_VARIABLES.md
+  - TECHNICAL_DECISIONS.md
+  - SECURITY_GUIDELINES.md
+  - TESTING_GUIDELINES.md
+  - SESSION_HANDOFF.md (this file)
+
+## Features Completed (Frontend Only)
+- ✅ React 19 + Vite 8 + TypeScript 5.7 application
+- ✅ Tailwind CSS 4 with custom theme (Hind Siliguri font, color tokens)
+- ✅ 30+ application routes with hash-based navigation
+- ✅ AppShell layout with sidebar, header, main content areas
+- ✅ Student navigation: dashboard, new exam, history, results, performance, sheets, subscription, profile, settings, notifications, support, states
+- ✅ Admin navigation: overview, users, classes, subjects, chapters, questions, rubrics, generate, review, complaints, plans, payments, usage, reports, content, audit, settings
+- ✅ Public pages: home, about, features, how, pricing, contact
+- ✅ Authentication mock: login/register/forgot (saves mock profile to state)
+- ✅ MCQ exam flow: start, answer questions, finish with result
+- ✅ Written exam screen (image upload concept only)
+- ✅ AI evaluation screen (mock data only)
+- ✅ Subscription and payment mock screens
+- ✅ Admin overview with mock data
+- ✅ Support/complaints interface
+- ✅ System states sample component
+- ✅ Custom UI component library (Badge, Btn, CTA, Empty, Field, Head, Icon, Logo, Modal, Nav, Table, Pager, Search, Password, Chart, Tile, Badge, Head, Progress, Table, Pager, Search, Password, Chart)
+- ✅ Mock data: subjects, classes, chapters, 15 question banks, 6 exam samples, 3 plans, 8 FAQ
+- ✅ Bengali language UI throughout
+- ✅ Offline detection and banner
+- ✅ Toast notifications for user feedback
+
+## Files Created (During Audit)
+```
+AGENTS.md                    ← Root-level (mandatory)
+docs/
+  PROJECT_OVERVIEW.md
+  CURRENT_ARCHITECTURE.md
+  FRONTEND_AUDIT.md
+  DATABASE_DESIGN.md
+  API_CONTRACTS.md
+  IMPLEMENTATION_ROADMAP.md
+  ENVIRONMENT_VARIABLES.md
+  TECHNICAL_DECISIONS.md
+  SECURITY_GUIDELINES.md
+  TESTING_GUIDELINES.md
+  SESSION_HANDOFF.md
+```
+
+## Files Preserved (Do Not Modify)
+- `src/App.tsx` – Main application component (routing logic)
+- `src/data.ts` – Mock data and types (preserve exactly)
+- `src/ui.tsx` – UI component library (preserve exactly)
+- `src/index.css` – Global styles and theme customization
+- `src/main.tsx` – Root rendering
+- `index.html` – HTML template with figma comment slots
+- `package.json` – Dependencies (preserve exact versions)
+- `vite.config.ts` – Vite configuration (preserve exactly)
+- `tsconfig.json` – TypeScript configuration (preserve exactly)
+- `public/index.html` → actually `index.html` at root
+- `public/favicon.png` – Favicon
+- `pnpm-lock.yaml` – Lockfile (preserve)
+
+## Features Requiring Backend Implementation
+
+### 1. Authentication System
+- **Status**: Mock only (saves profile to React state)
+- **Required Backend**: 
+  - JWT-based authentication
+  - User model with bcrypt passwords
+  - Register, login, logout, forgot-password, reset-password endpoints
+  - Role-based access (student/parent/admin)
+  - Token refresh mechanism
+- **Priority**: HIGH (Phase 1)
+
+### 2. MongoDB Database
+- **Status**: Designed in DATABASE_DESIGN.md; not implemented
+- **Required Backend**:
+  - Mongoose models for all 20+ collections
+  - Connection with `MONGODB_URI` environment variable
+  - CRUD endpoints for exams, questions, answers, users, subscriptions
+  - Query isolation by userId/studentId
+- **Priority**: HIGH (Phase 1)
+
+### 3. MCQ Exam Backend Flow
+- **Status**: Frontend works with mock `exams` state
+- **Required Backend**:
+  - POST /exams (create exam)
+  - GET /exams (list user's exams)
+  - POST /exams/:id/mcq/start (initiate exam session)
+  - PUT /exams/:id/mcq/submit (calculate score)
+  - GET /exams/:id/mcq/result (return results)
+  - Question bank storage and retrieval
+- **Priority**: HIGH (Phase 2)
+
+### 4. Written Exam + AI Evaluation
+- **Status**: Frontend has mock Evaluation screen
+- **Required Backend**:
+  - POST /exams/:id/written/submit (upload answer image)
+  - GET /exams/:id/written/result (AI grade + human review)
+  - Anthropic Claude API integration
+  - AI grading prompt engineering
+  - Complaint/review workflow
+- **Priority**: HIGH (Phase 3)
+
+### 5. Subscription & Payments
+- **Status**: Mock plans and payment screens
+- **Required Backend**:
+  - Subscription model with credit tracking
+  - Payment gateway integration (BKASH/NAGAD)
+  - Webhook handlers for payment callbacks
+  - Credit quota enforcement
+  - Upgrade/downgrade/cancel flow
+- **Priority**: HIGH (Phase 4)
+
+### 6. Admin Endpoints
+- **Status**: Mock admin navigation showing "page not found" for many routes
+- **Required Backend**:
+  - User management (list, suspend, view details)
+  - Exam management (create, view all, update status)
+  - Question bank CRUD
+  - Subscription management for all users
+  - Report generation
+  - Audit logging
+- **Priority**: MEDIUM (Phase 5)
+
+### 7. Notification System
+- **Status**: Frontend bell component with mock unread count
+- **Required Backend**:
+  - Notification model in MongoDB
+  - Broadcast endpoints for admin
+  - User notification retrieval + mark-read
+  - Email/SMS integration (optional)
+- **Priority**: MEDIUM (Phase 5)
+
+## Pending Tasks (In Dependency Order)
+
+### Phase 1: Foundation (Weeks 1-2)
+1. [ ] Set up Node.js + Express project structure
+2. [ ] Connect MongoDB with Mongoose
+3. [ ] Implement JWT authentication (register, login, me)
+4. [ ] Create user model with role enforcement
+5. [ ] Set up environment variables (.env, .env.example)
+6. [ ] Implement error handling middleware
+7. [ ] Basic API structure with consistent response format
+
+**Deliverable**: Working backend that accepts authenticated API calls
+
+### Phase 2: Core Exam Infrastructure (Weeks 3-4)
+8. [ ] Mongoose models: Exam, Question, QuestionOption, Answer
+9. [ ] MCQ exam endpoints (start, submit, result)
+10. [ ] Question bank CRUD (admin) + public read
+11. [ ] Written answer upload endpoint
+12. [ ] Exam progress tracking (in-progress status)
+13. [ ] Exam completion and score storage
+
+**Deliverable**: MCQ exams can be created and taken with real database persistence
+
+### Phase 3: AI Integration (Weeks 5-6)
+14. [ ] Anthropic Claude API client integration
+15. [ ] Written answer evaluation prompt + API call
+16. [ ] AI grading result parsing (score, feedback, confidence)
+17. [ ] AI usage tracking (tokens, cost)
+18. [ ] Grade complaint/review workflow
+19. [ ] Auto-review trigger when confidence < 0.5
+
+**Deliverable**: Written answers evaluated by AI with human override capability
+
+### Phase 4: Subscription & Payments (Weeks 7-8)
+20. [ ] Subscription model with plan types (free/basic/premium)
+21. [ ] Credit tracking and quota enforcement
+22. [ ] BKASH payment integration (sandbox)
+23. [ ] NAGAD payment integration (sandbox)
+24. [ ] Payment webhook/callback handler
+25. [ ] Subscription upgrade/downgrade/cancel flow
+26. [ ] Credits remaining display on student dashboard
+
+**Deliverable**: Students can subscribe and pay; credits tracked accurately
+
+### Phase 5: Admin & Reporting (Weeks 9-10)
+27. [ ] Admin API endpoints (users, exams, questions management)
+28. [ ] Notification system (student + admin)
+29. [ ] Performance reports and analytics endpoints
+30. [ ] Audit log collection and retrieval
+31. [ ] Content management (FAQ, website pages)
+32. [ ] Role-based access control enforcement
+
+**Deliverable**: Admin can manage the platform; reports generated; audit trail maintained
+
+### Phase 6: Production Polish (Weeks 11-12)
+33. [ ] Security hardening (rate limiting, input validation, Helmet.js)
+34. [ ] Testing suite setup (Jest + integration tests)
+35. [ ] CI/CD pipeline (GitHub Actions or similar)
+36. [ ] Beta testing with real pilot group of students
+37. [ ] Launch preparation (monitoring, backup strategy)
+38. [ ] Final documentation update and handoff
+
+**Deliverable**: Production-ready platform ready for beta launch
+
+## Important Decisions (From TECHNICAL_DECISIONS.md)
+
+1. **Preserve React 19 + Vite 8 + TS 5.7** – Do not migrate framework
+2. **Hash-based routing** – Keep Figma Make routing; do not add React Router
+3. **Tailwind CSS v4** – Keep; customize theme in index.css
+4. **MongoDB over SQL** – Document collection design
+5. **Anthropic Claude over OpenAI** – For Bengali language support
+6. **BKASH/NAGAD over Stripe** – For Bangladesh context
+7. **Private object storage** – For answer image privacy
+8. **JWT + RBAC auth** – Stateless with role claims
+9. **AI grading complaint workflow** – Human override always possible
+10. **Preserve Figma Make hash routes** – Zero risk of breaking page mappings
+
+## Known Blockers (Require Decisions from Project Owner)
+
+1. **MongoDB URI**: Need connection string (MongoDB Atlas or local)
+2. **Anthropic API key**: Need Anthropic account + API key for AI grading
+3. **Payment provider credentials**: BKASH app key+secret OR NAGAD merchant ID+key
+4. **Admin seed credentials**: What email/password for default admin account
+5. **School/organization name**: For branding in UI (currently "প্রস্তুতি")
+6. **Support email**: For contact form and notifications
+7. **Support phone**: For student/parent assistance (if including in UI)
+8. **BKASH sandbox vs production**: Which environment to use initially
+9. **NAGAD test credentials**: Are test mode credentials available
+10. **Email service**: For password reset emails and notifications (SendGrid, Mailgun, or local SMTP)
+11. **SMS service**: For OTP or notification SMS (Clickatell or similar)
+12. **CORS origin**: Production frontend URL for API calls
+13. **CSP configuration**: Content Security Policy settings
+14. **Data retention policy**: How long to keep exam data after subscription ends
+15. **Complaint resolution timeline**: How many days for admin to review grading complaints
+
+## Next Implementation Chunk (EXACT)
+
+### Chunk 1: BACKEND_SETUP — **COMPLETED**
+- Created backend project structure at `backend/`
+- Installed initial dependencies: `express`, `mongoose`, `dotenv`, `cors`, `helmet`, `zod`, `express-rate-limit`, `pino`, `pino-http`
+- Implemented Express application with:
+  - Zod environment variable validation
+  - MongoDB connection with Mongoose
+  - Graceful shutdown on SIGINT/SIGTERM
+  - Centralized error-handling middleware
+  - Not-found middleware
+  - JSON body parsing with size limit
+  - CORS configuration
+  - Helmet security headers
+  - Basic API rate limiting
+  - Structured request logging with pino-http
+  - Health-check endpoint `GET /api/v1/health`
+- Created `.env.example` with placeholder values (no real secrets)
+- Verified TypeScript type checking configuration
+
+**Next chunk: Chunk 2: AUTH_ENDPOINTS**
+- Implement JWT-based authentication (register, login, me endpoints)
+- Create User Mongoose model with role enforcement (student/parent/admin)
+- Hash passwords with bcrypt
+- Token generation and validation
+- Add auth routes under `/api/v1/auth`
+- Update SESSION_HANDOFF.md and IMPLEMENTATION_ROADMAP.md
+
+**Exact next step**: 
+1. Create `backend/src/models/User.ts` with Mongoose schema
+2. Create `backend/src/controllers/AuthController.ts` with register/login/me methods
+3. Create `backend/src/middleware/AuthMiddleware.ts` with JWT verification
+4. Create `backend/src/routes/AuthRoutes.ts` and register under `/api/v1/auth`
+5. Set up bcryptjs for password hashing
+6. Test auth flow end-to-end
+7. Report success/failure back to continue
+
+## Information Required from Project Owner Before Implementation
+
+| Variable | Required Value | Source |
+|---|---|---|
+| `MONGODB_URI` | MongoDB Atlas connection string OR local `mongodb://localhost:27017/prostuti` | Project owner to provide |
+| `ANTHROPIC_API_KEY` | Key from Anthropic dashboard | Project owner to provide |
+| `BKASH_APP_KEY` + `BKASH_APP_SECRET` | From BKASH merchant portal (sandbox preferred) | Project owner to provide |
+| `NAGAD_MERCHANT_ID` + `NAGAD_API_KEY` | From NAGAD partner dashboard | Project owner to provide |
+| Default **admin email** | e.g. `admin@prostuti.edu.bd` | Project owner to decide |
+| Default **admin password** | To be bcrypt'd | Project owner to decide |
+| **CORS origin** | e.g. `https://prostuti.vercel.app` | Project owner to provide |
+| **Payment method** | BKASH or NAGAD (or both) | Project owner to decide |
+| **Support email** | For password reset, notifications | Project owner to provide |
+| **Environment**: development vs production | Affects which .env file loads | Project owner to decide |
+
+## Files That May Need Changes (During Implementation)
+
+These frontend files may need minor adjustments once backend is connected:
+- `src/App.tsx` – May need to replace mock `useState` data with API fetch calls
+- `src/data.ts` – May add real question data or keep as fallback mocks
+- `src/Exams.tsx` – May replace mock component imports with API-call-driven components
+- `src/Student.tsx` – May add API loading states, error handling
+- `src/Public.tsx` – May keep as-is (public pages don't need auth)
+
+**However**: Do not modify these files DURING the audit phase. Changes will be made in Phase 1 implementation chunk.
+
+## Final Notes
+
+- This project is a Figma Make generation; frontend is complete and functional with mock data
+- Backend is the primary gap; all 30+ frontend routes need real API endpoints
+- Preserve the existing UI design, colors, and Bengali language throughout
+- Do not remove or rename existing frontend components; add backend connections alongside
+- The implementation roadmap has 25 chunks in dependency order; start with chunk 1
+- All documentation is now inside `/docs/` and will be version-controlled with Git
+- AGENTS.md at root is ready for future OpenCode sessions
+- SESSION_HANDOFF.md contains the exact next implementation chunk (BACKEND_SETUP)
+
+---
+
+## Developer Quick-Start
+
+### Prerequisites
+- Node.js 22 (or as specified in `.mise.toml`)
+- pnpm 10.34.3 (or npm 10)
+- MongoDB Atlas account or local MongoDB 6+ instance
+- Anthropic Claude API key (for AI grading)
+- BKASH merchant account OR NAGAD partner dashboard credentials (for payments)
+- Text editor or IDE (VS Code recommended)
+
+### Installation
+
+#### 1. Frontend (existing – no changes needed)
+```bash
+# From project root
+pnpm install
+pnpm dev          # starts Vite dev server at http://localhost:8443
+pnpm build        # produces production build
+pnpm format       # runs oxfmt code formatting check
+```
+
+#### 2. Backend (to be created in Phase 1)
+```bash
+# From project root
+mkdir backend
+cd backend
+pnpm init -y
+pnpm add express mongoose bcryptjs jsonwebtoken cors helmet express-rate-limit
+# Set .env with required variables (see ENVIRONMENT_VARIABLES.md)
+node server.js    # starts Express server (default port 8080)
+```
+
+#### 3. Verify Both Servers Run
+- Frontend: http://localhost:8443
+- Backend: http://localhost:8080
+- Test: Try authenticated API calls (once auth endpoints are implemented)
+```
+
+### How to Resume Work
+
+1. **Read AGENTS.md** (root) – mandatory before every session
+2. **Read docs/SESSION_HANDOFF.md** – contains current status and next chunk
+3. **Read IMPLEMENTATION_ROADMAP.md** – see phase/chunk status and dependencies
+4. **Check pending owner decisions** (from SESSION_HANDOFF.md):
+   - MongoDB URI
+   - Anthropic API key
+   - Payment provider credentials
+   - Admin credentials
+5. **Start with the next chunk** as listed in the roadmap
+
+### Typical Resume Flow
+- **If continuing from audit phase**: Create `backend/` directory, install dependencies, set up `.env.example`, connect MongoDB – **Chunk 1: BACKEND_SETUP**
+- **If continuing after Phase 1**: Implement auth endpoints – **Chunk 2: AUTH_ENDPOINTS**
+- **If continuing after Phase 2**: Implement MCQ exam flow – **Chunk 5: MCQ_ENDPOINTS**
+- And so on through the 25-chunk roadmap.
+
+### Commands Summary
+| Action | Command |
+|---|---|
+| Install deps | `pnpm install` |
+| Dev server | `pnpm dev` |
+| Build | `pnpm build` |
+| Format | `pnpm format` |
+| Start backend | `cd backend && node server.js` |
+| Test backend | (will depend on implemented endpoints) |
+```
