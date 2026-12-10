@@ -610,7 +610,7 @@ export function Library({ notify }: { notify?: (s: string) => void }) {
       (category === "সব" || b.category === category),
   );
   return (
-    <div className="prostuti-public rounded-[24px] p-3 sm:p-5">
+    <div className="rounded-[24px] p-3 sm:p-5">
       <div className="grid gap-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <Head title="আমার লাইব্রেরি" tag="ডেমো সংগ্রহ">

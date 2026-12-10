@@ -108,7 +108,7 @@
 - **Reason**: One exact token guarantees visual consistency, simplifies theming, and avoids subtle hue drift between Tailwind arbitrary values, SVG attributes, and CSS.
 - **Alternatives considered**: Keeping per-surface greens; using `color-mix` lightness ramps; switching to named green utilities.
 - **Trade-offs**: `tones[1]` and `tones[0]` now share the same treatment in the public theme (slightly less chip variety); acceptable for consistency.
-- **Status**: DONE - Applied across `src/index.css`, `src/Public.tsx`, `src/ui.tsx`, `src/Exams.tsx`.
+- **Status**: DONE - Applied across `src/index.css`, `src/Public.tsx`, `src/ui.tsx`, `src/Exams.tsx`. Dashboard accent scope superseded by ADR-015; the single-green rule still applies everywhere.
 
 ### ADR-013: Custom Subject Icon System
 - **Date**: Frontend refinement
@@ -128,6 +128,15 @@
 - **Trade-offs**: Ownership and progress are static demo values until backend integration.
 - **Status**: DONE — demo labels present in store, reader, library, and dashboard strip.
 
+### ADR-015: Full-Product Dark Design System
+- **Date**: Frontend refinement
+- **Context**: The public site had a scoped dark theme while auth, student, exam, and admin surfaces remained light with legacy purple tokens and hardcoded surfaces. This produced two visual systems and made new UI work inconsistent.
+- **Decision**: Move the dark PROSTUTI system into global Tailwind `@theme` tokens and base styles. Use canvas `#0B0D0C`, secondary `#0E1210`, well `#111713`, panel `#121814`, panel2 `#161E18`, raised `#1A231C`, text `#F5F7F4`/`#A5AEA6`/`#737E75`, strong lines, semantic warning/danger/info tones, and the single accent `oklch(0.83 0.24 150)`. Convert shared `ui.tsx` primitives first, then shell and page-specific hardcodes. Keep deliberate book-cover and subject-icon palettes.
+- **Reason**: One token source converts most token-based screens automatically, keeps all routes visually consistent, and makes future pages inherit the system without page-level overrides. Shared primitives guarantee consistent buttons, inputs, cards, tables, modals, and charts.
+- **Alternatives considered**: Keeping the scoped public theme and layering dark panels per page; CSS overrides for each legacy class; a second parallel component library.
+- **Trade-offs**: `card` and metric grids need `min-w-0` to avoid grid min-content blowout on mobile; admin data tables still scroll horizontally by design; intentional illustration and book-cover colors remain page-local.
+- **Status**: DONE — verified at 1440px, 768px, and 390px across public, auth, student, exam, book/library, and admin routes; `tsc --noEmit` and `vite build` pass. Supersedes the light-dashboard portion of ADR-012 and the scoped-theme history.
+
 ## Summary of Decisions
 
 | ADR ID | Decision Key | Status |
@@ -146,3 +155,4 @@
 | ADR-012 | Single accent green `oklch(0.83 0.24 150)` | Done |
 | ADR-013 | Custom centralized subject icon system | Done |
 | ADR-014 | Demo-only book store and library | Done |
+| ADR-015 | Full-product dark design system | Done |

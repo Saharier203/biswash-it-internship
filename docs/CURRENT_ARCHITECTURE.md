@@ -7,6 +7,7 @@
 - **Vite 8** as build tool and dev server
 - **TypeScript 5.7** with strict mode
 - **Tailwind CSS 4** for styling
+- **Global dark design system (ADR-015)**: `src/index.css` defines the PROSTUTI tokens (`#0B0D0C` canvas, `#0E1210` secondary, `#111713` well, `#121814` panel, `#161E18` panel2, `#1A231C` raised, `oklch(0.83 0.24 150)` accent) and the Inter + Hind Siliguri font stack. `.prostuti-public` is now only the public grid/motion layer.
 
 ### Plugins & Tools
 - `@vitejs/plugin-react` – React Fast Refresh & Babel transformation
@@ -16,7 +17,7 @@
 ### Routing
 - **Hash-based routing** using `location.hash`
 - Route determined by `current()` function in App.tsx
-- Public pages: home, about, features, how, pricing, contact
+- Public pages: home, about, features, how, pricing, contact, books, book preview/reader, faq, privacy, terms
 - Student pages: dashboard, new exam, history, results, performance, sheets, subscription, profile, account, notifications, support, states
 - Admin pages: overview, users, classes, subjects, chapters, questions, rubrics, generate, review, complaints, plans, payments, usage, reports, content, audit, settings
 
@@ -61,6 +62,9 @@ src/
   index.css        – Global styles, Tailwind import, theme customization
   main.tsx         – Root rendering
   Public.tsx       – Public page component
+  Books.tsx        – Book store, reader/preview, and student library
+  bookData.ts      – Demo book catalog, types, and ownership/progress data
+  SubjectIcon.tsx  – Centralized custom subject icon system
   data.ts          – Mock data and types
 ```
 

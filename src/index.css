@@ -1,27 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
-  --color-ink: #171c37;
-  --color-muted: #515b73;
-  --color-brand: #4738bd;
-  --color-lav: #efedff;
-  --color-line: #e5e6ef;
-  --color-canvas: #f7f8fc;
+  --font-sans: 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --color-ink: #F5F7F4;
+  --color-muted: #A5AEA6;
+  --color-faint: #737E75;
+  --color-brand: oklch(0.83 0.24 150);
+  --color-lav: oklch(0.83 0.24 150 / 0.12);
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+  --color-canvas: #0B0D0C;
+  --color-deep: #0E1210;
+  --color-well: #111713;
+  --color-panel: #121814;
+  --color-panel2: #161E18;
+  --color-raised: #1A231C;
+  --color-warn: #F2C46B;
+  --color-danger: #FFA3B4;
+  --color-info: #9CC2FF;
 }
 
 @layer base {
-  body { color: var(--color-ink); background: white; font-size: 16px; }
+  html { color-scheme: dark; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { color: var(--color-ink); background: #0B0D0C; font-size: 16px; }
   button:not(:disabled), summary { cursor: pointer; }
-  dialog::backdrop { background: #171c3780; }
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
+  option { background: #121814; color: #F5F7F4; }
+  ::selection { background: oklch(0.83 0.24 150 / 0.3); color: #F5F7F4; }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid oklch(0.83 0.24 150);
     outline-offset: 2px;
   }
 
@@ -37,46 +46,15 @@
   }
 }
 
-/* ===== PROSTUTI dark public theme (scoped) =====
-   Applied only inside the public marketing layout (.prostuti-public),
-   so the student/admin dashboards keep their existing light theme. */
+/* Full-product PROSTUTI dark theme. The public site adds the grid overlay below. */
 .prostuti-public {
-  --color-ink: #F5F7F4;
-  --color-muted: #A5AEA6;
-  --color-brand: oklch(0.83 0.24 150);
-  --color-lav: oklch(0.83 0.24 150 / 0.12);
-  --color-line: rgba(255, 255, 255, 0.09);
-  --color-canvas: #0E1210;
-  color: var(--color-ink);
-  background-color: #050706;
+  background-color: transparent;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
   background-attachment: fixed;
 }
-
-.prostuti-public .bg-white { background-color: #121814 !important; }
-.prostuti-public .bg-canvas { background-color: #0E1210 !important; }
-.prostuti-public .bg-lav { background-color: oklch(0.83 0.24 150 / 0.12) !important; }
-.prostuti-public .bg-brand { background-color: oklch(0.83 0.24 150) !important; color: #0B0D0C !important; }
-.prostuti-public .text-ink { color: #F5F7F4 !important; }
-.prostuti-public .text-muted { color: #A5AEA6 !important; }
-.prostuti-public .text-brand { color: oklch(0.83 0.24 150) !important; }
-.prostuti-public .border-line { border-color: rgba(255, 255, 255, 0.09) !important; }
-.prostuti-public .border-subtle { border-color: rgba(255, 255, 255, 0.06) !important; }
-.prostuti-public .divide-line > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.09) !important; }
-.prostuti-public input,
-.prostuti-public select,
-.prostuti-public textarea { border-color: rgba(255, 255, 255, 0.14) !important; }
-
-/* Recolor the shared progress chart to the lime accent on the public site */
-.prostuti-public svg [stroke="#e7e5f3"] { stroke: rgba(255, 255, 255, 0.12) !important; }
-.prostuti-public svg polygon[fill="#eeebff"] { fill: oklch(0.83 0.24 150 / 0.10) !important; }
-.prostuti-public svg [stroke="#6653da"] { stroke: oklch(0.83 0.24 150) !important; }
-.prostuti-public svg circle[fill="#6653da"] { fill: oklch(0.83 0.24 150) !important; }
-.prostuti-public svg circle[stroke="white"] { stroke: #121814 !important; }
-.prostuti-public .bg-\[\#6959de\] { background-color: oklch(0.83 0.24 150) !important; }
 
 /* ===== Motion system (public site) ===== */
 @keyframes heroRise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }

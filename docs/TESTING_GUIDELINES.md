@@ -217,6 +217,13 @@ pnpm test
   4. `pnpm test` (backend tests)
   5. Upload coverage report
 
+## Frontend Visual Verification (Current)
+
+- Build and preview: `corepack pnpm exec tsc --noEmit`, `corepack pnpm build`, then `corepack pnpm exec vite preview --port 8444`.
+- Check public, auth, student, exam, book/library, and admin routes at 1440px, 768px, and 390px.
+- Assert `document.documentElement.scrollWidth === visualViewport.width` at 390px on dashboard pages; only intentional table containers may scroll horizontally.
+- Confirm dark surfaces, readable muted text, branded focus rings, and that no legacy light/purple literals remain (`#4738bd`, `#efedff`, `#e5e6ef`, `#f7f8fc`, `#171c37`, `#515b73`, `#211b46`, `#e5e0fc`, `#6959de20`).
+
 ## Coverage Requirements
 
 ### Minimum Test Coverage

@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Full-product PROSTUTI dark design system across public, auth, student, exam, book, and admin surfaces (`src/index.css`, `src/ui.tsx`, `src/App.tsx`, `src/Student.tsx`, `src/Exams.tsx`, `src/Public.tsx`)
+- Shared dark surface, line, warning, danger, and info tokens: `#0B0D0C`, `#0E1210`, `#111713`, `#121814`, `#161E18`, `#1A231C`, plus the single `oklch(0.83 0.24 150)` accent
+- `min-w-0` on shared cards and dashboard metric grids to prevent mobile grid blowout
+- `theme-color` metadata matching the dark canvas
 - Demo book store, book preview/reader, personal library, and subject-linked book strip (`src/bookData.ts`, `src/Books.tsx`)
 - Centralized premium subject icon system with custom inline SVGs (`src/SubjectIcon.tsx`)
 - Subject icons in the homepage subject grid, new-exam subject step, and student performance list
@@ -25,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Created testing guidelines
 
 ### Changed
+- Replaced the light global `@theme` tokens with dark PROSTUTI tokens; dashboards, auth, tables, charts, modals, inputs, and navigation now inherit the same system instead of a public-only dark scope
+- Updated shared `Btn`, `Badge`, `Tile`, `Table`, `Modal`, `Progress`, `Chart`, `Logo`, and form-input styles for dark surfaces and the green accent
+- Converted public section backgrounds, FAQ/auth surfaces, exam timer/flag/upload states, and admin destructive actions to semantic tokens
+- Added Inter alongside Hind Siliguri and a dark `color-scheme` for native controls
 - Added `#books`, `#book/<id>[/<chapter>]`, and `#library` routes plus “বই স্টোর” / “আমার লাইব্রেরি” nav entries
 - Public shell now passes `arg`/`sub` route segments to book pages
 - Renamed book data module to `src/bookData.ts` to avoid Windows/TypeScript case collision with `src/Books.tsx`
@@ -36,6 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added backup and recovery documentation (planned)
 
 ### Fixed
+- Fixed 390px horizontal overflow on student/admin dashboards by adding `min-w-0` to shared cards and metric grids; wide data tables now scroll inside their own container
+- Increased input border contrast and standardized danger/warning/info tones
 - Avoided Windows module-case collision between `books.ts` and `Books.tsx` by renaming the data module to `bookData.ts`
 
 ## [1.0.0] - 2026-12-09

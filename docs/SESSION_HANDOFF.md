@@ -2,7 +2,7 @@
 
 ## Current Project Status
 - **Audit phase completed**: Full technical audit of existing Figma Make-generated project
-- **Frontend**: Complete with all 30+ routes, mock data, and UI components
+- **Frontend**: Complete with all 30+ routes, mock data, and one global dark design system
 - **Backend**: Not implemented; requires full Node.js + Express + MongoDB setup
 - **AI Integration**: Mock evaluation only; Anthropic Claude API not connected
 - **Authentication**: Mock login/registration; no real auth system
@@ -10,6 +10,7 @@
 - **Payment Gateway**: Not integrated; BKASH/NAGAD or other not implemented
 
 ## Last Completed Chunk
+- **Frontend**: Full-product dark design system (ADR-015). Global tokens, shared primitives, AppShell, student/exam/public/admin surfaces standardized; mobile overflow fixed; verified at 1440/768/390.
 - **Audit Phase**: Full project inspection, documentation creation (11 documentation files)
 - **Documentation Files Created**: 
   - AGENTS.md (root)
@@ -33,9 +34,17 @@
 - Verified: `tsc --noEmit` exit 0; `vite build` passes; production preview screenshots checked at 1440px and 390px for the homepage subject grid, new-exam subject step, student `SubjectBooks`, books page, library, and reader.
 - Scope note: books, ownership, progress, and pricing are demo-only. No backend, real purchase, payment, or PDF access is connected. No commit/push performed.
 
+## Recent Frontend Change — Full-Product Dark Design System
+- Replaced the public-only dark scope with a global PROSTUTI dark system in `src/index.css`. Global tokens now cover canvas `#0B0D0C`, secondary `#0E1210`, well `#111713`, panel `#121814`, panel2 `#161E18`, raised `#1A231C`, text `#F5F7F4`/`#A5AEA6`/`#737E75`, strong lines, warning/danger/info tones, and the single accent `oklch(0.83 0.24 150)`.
+- Added Inter alongside Hind Siliguri, dark native `color-scheme`, branded focus rings, dark selection, and dark `option` surfaces. `.prostuti-public` now supplies only the 48px grid overlay and motion rules.
+- Converted shared `ui.tsx` primitives (Btn, Badge, Tile, input, card, Table, Modal, Progress, Chart, Logo), then the AppShell/header/sidebar, student dashboard, exams, public auth/FAQ/sections, and admin destructive actions. Deliberate book-cover and subject-icon palettes were preserved.
+- Fixed 390px horizontal overflow by adding `min-w-0` to shared cards and dashboard metric grids; wide tables remain horizontally scrollable inside their own container.
+- Verified at 1440px, 768px, and 390px across home, login, student dashboard, new exam, instructions, MCQ, MCQ result, written, history, results, subscription, books, library, admin dashboard, admin users/review/settings, pricing, FAQ, and states. `tsc --noEmit` and `vite build` pass; no backend/API/DB/payment/auth changes.
+- **Documentation note**: This supersedes the earlier “Dark public theme (scoped)” and “light dashboard purple” sections below; those entries remain as historical change history.
+
 ## Features Completed (Frontend Only)
-- ✅ React 19 + Vite 8 + TypeScript 5.7 application
-- ✅ Tailwind CSS 4 with custom theme (Hind Siliguri font, color tokens)
+- ✅ React 19 + Vite 8 + TypeScript 5.9.3 application
+- ✅ Tailwind CSS 4 with a global dark theme (`#0B0D0C` canvas, green accent, Inter + Hind Siliguri)
 - ✅ 30+ application routes with hash-based navigation
 - ✅ AppShell layout with sidebar, header, main content areas
 - ✅ Student navigation: dashboard, new exam, history, results, performance, sheets, subscription, profile, settings, notifications, support, states
@@ -368,7 +377,7 @@ These frontend files may need minor adjustments once backend is connected:
 
 - This project is a Figma Make generation; frontend is complete and functional with mock data
 - Backend is the primary gap; all 30+ frontend routes need real API endpoints
-- Preserve the existing UI design, colors, and Bengali language throughout
+- Preserve the existing Bengali language and frontend functionality; use the global dark design tokens (ADR-015) for any new UI
 - Do not remove or rename existing frontend components; add backend connections alongside
 - The implementation roadmap has 25 chunks in dependency order; start with chunk 1
 - All documentation is now inside `/docs/` and will be version-controlled with Git
