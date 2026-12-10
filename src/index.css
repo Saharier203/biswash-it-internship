@@ -10,23 +10,48 @@
   --color-lav: oklch(0.83 0.24 150 / 0.12);
   --color-line: rgba(255, 255, 255, 0.09);
   --color-line-strong: rgba(255, 255, 255, 0.16);
-  --color-canvas: #0B0D0C;
-  --color-deep: #0E1210;
-  --color-well: #111713;
-  --color-panel: #121814;
-  --color-panel2: #161E18;
-  --color-raised: #1A231C;
+  --color-canvas: #090B0A;
+  --color-deep: #0C0F0D;
+  --color-well: #101411;
+  --color-panel: #131815;
+  --color-panel2: #171D18;
+  --color-raised: #1C231D;
   --color-warn: #F2C46B;
   --color-danger: #FFA3B4;
   --color-info: #9CC2FF;
 }
 
+:root {
+  --matte-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='.09'/%3E%3C/svg%3E");
+  --matte-page:
+    radial-gradient(120% 70% at 50% -20%, rgba(255, 255, 255, 0.03), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.011) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.011) 1px, transparent 1px),
+    var(--matte-grain);
+  --matte-page-size: auto, 40px 40px, 40px 40px, 160px 160px;
+  --matte-surface:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.028), transparent 64px),
+    var(--matte-grain);
+  --matte-surface-size: 100% 100%, 160px 160px;
+  --surface-line: rgba(255, 255, 255, 0.1);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --surface-lowlight: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --surface-shadow: 0 20px 44px -38px rgba(0, 0, 0, 0.9);
+}
+
 @layer base {
   html { color-scheme: dark; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  body { color: var(--color-ink); background: #0B0D0C; font-size: 16px; }
+  body {
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    background-image: var(--matte-page);
+    background-size: var(--matte-page-size);
+    background-attachment: fixed;
+    font-size: 16px;
+  }
   button:not(:disabled), summary { cursor: pointer; }
   dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
-  option { background: #121814; color: #F5F7F4; }
+  option { background: var(--color-panel); color: var(--color-ink); }
   ::selection { background: oklch(0.83 0.24 150 / 0.3); color: #F5F7F4; }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
@@ -46,13 +71,83 @@
   }
 }
 
-/* Full-product PROSTUTI dark theme. The public site adds the grid overlay below. */
-.prostuti-public {
-  background-color: transparent;
+.matte-page {
+  background-color: var(--color-canvas);
+  background-image: var(--matte-page);
+  background-size: var(--matte-page-size);
+  background-attachment: fixed;
+}
+
+:where(.bg-panel, .bg-panel2, .bg-raised) {
+  background-image: var(--matte-surface);
+  background-size: var(--matte-surface-size);
+}
+
+:where(.bg-deep, .bg-well) {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 72px),
+    var(--matte-grain);
+  background-size: 100% 100%, 160px 160px;
+}
+
+.surface-card {
+  background-color: var(--color-panel);
+  background-image: var(--matte-surface);
+  background-size: var(--matte-surface-size);
+  border-color: var(--surface-line);
+  box-shadow: var(--surface-highlight), var(--surface-lowlight), var(--surface-shadow);
+}
+
+.surface-well {
+  background-color: var(--color-well);
+  background-image: var(--matte-surface);
+  background-size: var(--matte-surface-size);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.026), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.side-rail {
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.035), 10px 0 34px -34px rgba(0, 0, 0, 0.9);
+}
+
+.nav-glass,
+.nav-rail {
+  background-color: rgba(10, 13, 11, 0.72);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 1px),
+    var(--matte-grain);
+  background-size: 100% 100%, 160px 160px;
+  border: 1px solid var(--surface-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 18px 34px -24px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(16px) saturate(112%);
+  backdrop-filter: blur(16px) saturate(112%);
+}
+
+.nav-glass.is-scrolled {
+  background-color: rgba(9, 12, 10, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 22px 42px -26px rgba(0, 0, 0, 0.95);
+}
+
+.nav-subpanel {
+  background-color: rgba(12, 16, 13, 0.9);
+  background-image: var(--matte-surface);
+  background-size: var(--matte-surface-size);
+  border: 1px solid var(--surface-line);
+  box-shadow: var(--surface-highlight), 0 18px 36px -26px rgba(0, 0, 0, 0.95);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Full-product PROSTUTI dark theme. The public site adds the matte grid/grain layer below. */
+.prostuti-public {
+  background-color: var(--color-canvas);
+  background-image: var(--matte-page);
+  background-size: var(--matte-page-size);
   background-attachment: fixed;
 }
 
@@ -92,22 +187,21 @@
 
 /* Buttons */
 .prostuti-public a.bg-brand, .prostuti-public button.bg-brand { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s, box-shadow 0.22s; }
-.prostuti-public a.bg-brand:hover, .prostuti-public button.bg-brand:hover { background-color: oklch(0.83 0.24 150) !important; box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.14), 0 10px 26px -10px oklch(0.83 0.24 150 / 0.6); transform: translateY(-2px); }
+.prostuti-public a.bg-brand:hover, .prostuti-public button.bg-brand:hover { background-color: oklch(0.83 0.24 150) !important; box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.14), 0 10px 26px -12px oklch(0.83 0.24 150 / 0.45); transform: translateY(-2px); }
 .prostuti-public a.bg-brand:active, .prostuti-public button.bg-brand:active { background-color: oklch(0.83 0.24 150) !important; box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.18); transform: translateY(0) scale(0.98); }
 .prostuti-public a.border-line, .prostuti-public button.border-line { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s, background-color 0.22s; }
-.prostuti-public a.border-line:hover, .prostuti-public button.border-line:hover { border-color: oklch(0.83 0.24 150 / 0.6) !important; background-color: rgba(255, 255, 255, 0.05) !important; transform: translateY(-2px); }
+.prostuti-public a.border-line:hover, .prostuti-public button.border-line:hover { border-color: oklch(0.83 0.24 150 / 0.45) !important; background-color: rgba(255, 255, 255, 0.045) !important; transform: translateY(-2px); }
 .prostuti-public a.border-line:active, .prostuti-public button.border-line:active { transform: translateY(0) scale(0.99); }
 
 /* Previews & pricing cards */
 .preview-hover { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s; }
-.prostuti-public .preview-hover:hover { transform: translateY(-5px); border-color: oklch(0.83 0.24 150 / 0.45) !important; box-shadow: 0 22px 50px -22px oklch(0.83 0.24 150 / 0.4); }
+.prostuti-public .preview-hover:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.18) !important; box-shadow: var(--surface-highlight), 0 24px 52px -30px rgba(0, 0, 0, 0.95); }
 .price-card { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s; }
-.prostuti-public .price-card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.22) !important; }
-.prostuti-public .price-card.premium:hover { border-color: oklch(0.83 0.24 150 / 0.65) !important; box-shadow: 0 26px 60px -24px oklch(0.83 0.24 150 / 0.5); }
+.prostuti-public .price-card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.2) !important; }
+.prostuti-public .price-card.premium:hover { border-color: oklch(0.83 0.24 150 / 0.4) !important; box-shadow: var(--surface-highlight), 0 26px 60px -32px rgba(0, 0, 0, 0.95); }
 
 /* Sticky nav */
-.nav-glass { background-color: rgba(11, 13, 12, 0.8); transition: background-color 0.3s ease, box-shadow 0.3s ease; }
-.nav-glass.is-scrolled { background-color: rgba(11, 13, 12, 0.93); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.85); }
+.nav-glass { transition: background-color 0.3s ease, box-shadow 0.3s ease; }
 
 /* Workflow connecting line */
 .step-line { transform-origin: left center; transform: scaleX(0); }
@@ -119,10 +213,8 @@
   .step-line { transform: none; }
 }
 
-/* Hero heading glow — MindSync-style, exact source green.
-   Static (no animation), so it is inherently prefers-reduced-motion safe. */
 .prostuti-public .title-glow {
   text-shadow:
-    0 0 1px oklch(0.83 0.24 150 / 0.55),
-    0 0 16px oklch(0.83 0.24 150 / 0.45);
+    0 0 1px oklch(0.83 0.24 150 / 0.28),
+    0 0 12px oklch(0.83 0.24 150 / 0.16);
 }
