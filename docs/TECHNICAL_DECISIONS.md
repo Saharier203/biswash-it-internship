@@ -110,6 +110,24 @@
 - **Trade-offs**: `tones[1]` and `tones[0]` now share the same treatment in the public theme (slightly less chip variety); acceptable for consistency.
 - **Status**: DONE - Applied across `src/index.css`, `src/Public.tsx`, `src/ui.tsx`, `src/Exams.tsx`.
 
+### ADR-013: Custom Subject Icon System
+- **Date**: Frontend refinement
+- **Context**: Subject cards and subject selection used generic Lucide tiles with tone colors, so subjects had no recognizable visual identity. A premium, art-directed system was required without introducing generated images or a large icon dependency.
+- **Decision**: Add one centralized `src/SubjectIcon.tsx` component with custom inline SVGs for each subject (বাংলা, ইংরেজি, গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, ICT, সাধারণ বিজ্ঞান). All icons share a pastel tile, deep subject ink, proportional corner radius, 1.7px strokes, and a small brand-green seal. Use it in the homepage subject grid, new-exam subject step, and student performance list.
+- **Reason**: A single hand-built system keeps visual complexity, dimensions, containers, and alignment consistent across light dashboards and the dark public site. Pastel tiles read on both themes; no external assets are needed.
+- **Alternatives considered**: Per-subject Lucide icons, emoji, AI-generated 3D objects, miniature book covers as icons.
+- **Trade-offs**: The subject-to-glyph map is maintained manually; new subjects need a new glyph. Bangla/English glyphs depend on the loaded Bengali/serif fonts.
+- **Status**: DONE — integrated and visually checked at desktop/mobile widths.
+
+### ADR-014: Demo-Only Book Store and Library
+- **Date**: Frontend refinement
+- **Context**: The platform needs to demonstrate a book-learning experience before a backend, payments, and content licensing exist.
+- **Decision**: Ship a clearly labelled demo catalog in `src/bookData.ts` with mock ownership and progress. Provide preview/reader and library routes, but do not simulate successful purchases, payment capture, or real PDF access. Access buttons explain the demo status.
+- **Reason**: Demonstrates the product direction without misleading users or implying unavailable transactions/licensing.
+- **Alternatives considered**: Fake purchase success, hiding book features until backend exists, embedding real copyrighted textbooks.
+- **Trade-offs**: Ownership and progress are static demo values until backend integration.
+- **Status**: DONE — demo labels present in store, reader, library, and dashboard strip.
+
 ## Summary of Decisions
 
 | ADR ID | Decision Key | Status |
@@ -126,3 +144,5 @@
 | ADR-010| Preserve Figma Make hash routes | Confirmed |
 | ADR-011 | Lucide icon system | Done |
 | ADR-012 | Single accent green `oklch(0.83 0.24 150)` | Done |
+| ADR-013 | Custom centralized subject icon system | Done |
+| ADR-014 | Demo-only book store and library | Done |

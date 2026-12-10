@@ -25,6 +25,14 @@
   - TESTING_GUIDELINES.md
   - SESSION_HANDOFF.md (this file)
 
+## Recent Frontend Change — Book Store, Library & Premium Subject Icons
+- Added a demo book-learning surface: `src/bookData.ts` (11 books across subjects/classes, 4 demo-owned) and `src/Books.tsx` (`BookCover`, `BookStore`, `BookPreview`/reader, `Library`, `SubjectBooks`).
+- New routes: `#books`, `#book/<bookId>[/<chapterIndex>]`, and `#library` (also accepts `#app/library`). Added “বই স্টোর” to `publicNav` and “আমার লাইব্রেরি” to `studentNav` in `src/data.ts`.
+- Added `src/SubjectIcon.tsx`: a centralized custom SVG icon system for বাংলা, ইংরেজি, গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, ICT, and সাধারণ বিজ্ঞান. Each uses a pastel tile + deep subject ink + proportional radius + restrained brand-green seal. Integrated into the homepage subject cards, the new-exam subject step, and the student performance list; generic Lucide tiles were removed from those subject surfaces.
+- Renamed the book data module to `src/bookData.ts` to avoid a Windows/TypeScript case collision with `src/Books.tsx`.
+- Verified: `tsc --noEmit` exit 0; `vite build` passes; production preview screenshots checked at 1440px and 390px for the homepage subject grid, new-exam subject step, student `SubjectBooks`, books page, library, and reader.
+- Scope note: books, ownership, progress, and pricing are demo-only. No backend, real purchase, payment, or PDF access is connected. No commit/push performed.
+
 ## Features Completed (Frontend Only)
 - ✅ React 19 + Vite 8 + TypeScript 5.7 application
 - ✅ Tailwind CSS 4 with custom theme (Hind Siliguri font, color tokens)

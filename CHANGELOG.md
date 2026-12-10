@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Demo book store, book preview/reader, personal library, and subject-linked book strip (`src/bookData.ts`, `src/Books.tsx`)
+- Centralized premium subject icon system with custom inline SVGs (`src/SubjectIcon.tsx`)
+- Subject icons in the homepage subject grid, new-exam subject step, and student performance list
 - Full technical audit of existing Figma Make-generated project
 - Created 11 documentation files under `/docs/` directory
 - Verified existing technology stack: React 19, Vite 8, TypeScript 5.7, Tailwind CSS 4
@@ -22,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Created testing guidelines
 
 ### Changed
+- Added `#books`, `#book/<id>[/<chapter>]`, and `#library` routes plus “বই স্টোর” / “আমার লাইব্রেরি” nav entries
+- Public shell now passes `arg`/`sub` route segments to book pages
+- Renamed book data module to `src/bookData.ts` to avoid Windows/TypeScript case collision with `src/Books.tsx`
 - Updated AGENTS.md at repository root with session instructions
 - Modified ENVIRONMENT_VARIABLES.md with .gitignore strategy and .env.example placeholder policy
 - Updated FRONTEND_AUDIT.md to distinguish mock-phase vs genuine missing functionality
@@ -30,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added backup and recovery documentation (planned)
 
 ### Fixed
-- (None yet)
+- Avoided Windows module-case collision between `books.ts` and `Books.tsx` by renaming the data module to `bookData.ts`
 
 ## [1.0.0] - 2026-12-09
 

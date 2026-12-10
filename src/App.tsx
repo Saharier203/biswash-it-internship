@@ -5,6 +5,7 @@ import {Auth,go,Public} from './Public'
 import {defaultPick,duration,Evaluation,Instructions,MCQ,MCQResult,NewExam,Written,WrittenResult,type Pick,type Run} from './Exams'
 import {baseProfile,History,Notifications,Pay,Performance,Settings,StudentDash,Subscription,Support,type Complaint,type Payment} from './Student'
 import {Admin,initialAdmin,type Log} from './Admin'
+import {Library} from './Books'
 
 const publicPages=[...publicNav.map(x=>x[0]),'faq','privacy','terms']
 const extras:Record<string,string>={instructions:'পরীক্ষার নির্দেশনা',mcq:'MCQ পরীক্ষা','mcq-result':'পরীক্ষার ফলাফল',written:'লিখিত পরীক্ষা',evaluation:'মূল্যায়নের অবস্থা','written-result':'লিখিত পরীক্ষার মূল্যায়ন',notifications:'নোটিফিকেশন',account:'অ্যাকাউন্ট সেটিংস',payment:'পেমেন্ট',states:'নমুনা অবস্থা'}
@@ -29,7 +30,7 @@ export default function App(){
  useEffect(()=>{const change=()=>{setRoute(current());window.scrollTo(0,0)};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change)},[])
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),4200);return()=>clearTimeout(t)},[toast])
  useEffect(()=>{const change=()=>setOffline(!navigator.onLine);window.addEventListener('online',change);window.addEventListener('offline',change);return()=>{window.removeEventListener('online',change);window.removeEventListener('offline',change)}},[])
- const [area,arg]=route.split('/'),isAdmin=area==='admin',page=isAdmin?arg||'admin':area,exam=exams.find(e=>e.id===Number(arg))||(page==='evaluation'&&!arg?exams.find(e=>e.kind==='লিখিত'):undefined),credits=Math.max(0,8-exams.filter(e=>e.id>6&&e.kind==='লিখিত'&&e.score!==null).length);
+ const [area,arg,sub]=route.split('/'),isAdmin=area==='admin',page=isAdmin?arg||'admin':area==='app'&&arg==='library'?'library':area,exam=exams.find(e=>e.id===Number(arg))||(page==='evaluation'&&!arg?exams.find(e=>e.kind==='লিখিত'):undefined),credits=Math.max(0,8-exams.filter(e=>e.id>6&&e.kind==='লিখিত'&&e.score!==null).length);
  const [examPlan]=useState(1)
  function updateExam(next:Exam){setExams(prev=>prev.some(e=>e.id===next.id)?prev.map(e=>e.id===next.id?next:e):[next,...prev])}
  function qsFor(p:Pick){const base=quizMap[p.chapter]||quizMap['ভগ্নাংশ'];const approved:Q[]=all.questions.filter(r=>r.id>100&&r.cells[2]===p.subject&&r.cells[3]===p.chapter&&r.cells[4]==='MCQ'&&r.cells.slice(7,11).length===4&&r.cells.slice(7,11).every(Boolean)&&'কখগঘ'.includes(r.cells[11]||' ')).map(r=>[r.cells[0],r.cells.slice(7,11),'কখগঘ'.indexOf(r.cells[11]),r.cells[6]]);return [...base,...approved]}
@@ -37,12 +38,13 @@ export default function App(){
  function finish(expired:boolean){if(!run)return;const correct=run.qs.filter((q,i)=>run.answers[i]===q[2]).length,id=Date.now();updateExam({id,title:run.pick.chapter,subject:run.pick.subject,kind:'MCQ',days:0,score:Math.round(correct/run.qs.length*100),status:expired?'সময় শেষ':'সম্পন্ন',qs:run.qs,answers:run.answers,used:Math.max(0,Math.min(duration,duration-Math.ceil((run.end-Date.now())/1000)))});setRead(false);setRun(undefined);go(`mcq-result/${id}`);setToast(expired?'সময় শেষ। উত্তরগুলো জমা হয়েছে।':'পরীক্ষা সফলভাবে জমা হয়েছে।')}
  function log(action:string,record:string,detail:string){setLogs(l=>[{id:Date.now(),action,record,detail},...l])}
  let content:ReactNode
- if(publicPages.includes(page)&&!isAdmin)content=<Public key={route} page={page} notify={setToast}/>
+ if((publicPages.includes(page)||page==='book')&&!isAdmin)content=<Public key={route} page={page} arg={arg} sub={sub} notify={setToast}/>
  else if(['login','register','forgot'].includes(page)&&!isAdmin)content=<Auth key={page} page={page} onLogin={(name,extra)=>{if(name)saveProfile({...profile,...extra,name});setToast('শিক্ষার্থীর নমুনা ড্যাশবোর্ডে স্বাগতম।');go('student')}}/>
  else{
  let view:ReactNode
  if(isAdmin)view=adminNav.some(([k])=>k===page)?<Admin key={page} page={page} all={all} setAll={setAll} exams={exams} updateExam={updateExam} complaints={complaints} updateComplaint={next=>setComplaints(l=>l.map(x=>x.id===next.id?next:x))} payments={payments} updatePayment={next=>setPayments(l=>l.map(x=>x.id===next.id?next:x))} logs={logs} log={log} notify={setToast}/>:<Empty>এই অ্যাডমিন পৃষ্ঠাটি পাওয়া যায়নি।<CTA to="admin">ওভারভিউতে ফিরুন</CTA></Empty>
  else if(page==='student')view=<StudentDash profile={profile} exams={exams} credits={credits}/>
+ else if(page==='library')view=<Library notify={setToast}/>
  else if(page==='new')view=<NewExam key={route} pick={pick} setPick={setPick} initial={arg}/>
  else if(page==='instructions')view=<Instructions pick={pick} count={qsFor(pick).length} start={start}/>
  else if(page==='mcq'&&run)view=<MCQ run={run} save={setRun} finish={finish}/>
