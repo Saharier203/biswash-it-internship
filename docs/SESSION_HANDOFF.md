@@ -47,6 +47,12 @@
 - ✅ Offline detection and banner
 - ✅ Toast notifications for user feedback
 
+## Recent Frontend Change — Vercel pnpm Lockfile Sync
+- **Symptom**: Vercel build failed with `ERR_PNPM_OUTDATED_LOCKFILE`. `pnpm-lock.yaml` was missing `bcryptjs@^3.0.3`, `jsonwebtoken@^9.0.3`, and `lucide-react@^1.89.0`, and its `typescript` specifier was `^5.7.0` while `package.json` declares `^5.9.3`.
+- **Fix**: Regenerated the root `pnpm-lock.yaml` with pnpm 10.34.3 (pinned in `.mise.toml`) via `corepack prepare pnpm@10.34.3 --activate` then `pnpm install`. Only the lockfile changed; `package.json` dependency versions and all project config were preserved. `package-lock.json` was left untouched because pnpm remains the package manager.
+- **Verified**: `pnpm install --frozen-lockfile` reports the lockfile is up to date; `pnpm build` (Vite production build) passes; `tsc --noEmit` exits 0.
+- **Note**: No commit or push was performed — changes are staged in the working tree for review.
+
 ## Recent Frontend Change — Dark Public Theme + Wrong-Directory Fix
 - **Symptom**: Dark redesign was edited but never appeared on localhost.
 - **Root cause**: Edits were applied to a stale duplicate project at `E:\src\`, `E:\package.json`, `E:\vite.config.ts` (no `node_modules`). The real app runs from `E:\প্রস্তুতি শিক্ষা প্ল্যাটফর্ম\` (has `node_modules`, `.git`, `dist`), served by the Vite dev server on port `8443`.
@@ -118,7 +124,7 @@ docs/
 - `tsconfig.json` – TypeScript configuration (preserve exactly)
 - `public/index.html` → actually `index.html` at root
 - `public/favicon.png` – Favicon
-- `pnpm-lock.yaml` – Lockfile (preserve)
+- `pnpm-lock.yaml` – Lockfile (keep synchronized with `package.json`; regenerate with `.mise.toml`'s pnpm 10.34.3)
 
 ## Features Requiring Backend Implementation
 
